@@ -1,0 +1,145 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  FARMER
+  TRAINER
+  PARTNER
+  ADMIN
+}
+
+enum AuthProvider {
+  LOCAL
+  GOOGLE
+}
+
+enum FundingStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+}
+
+model Country {
+  code     String   @id
+  dialCode String
+  nameAr   String
+  nameFr   String
+  nameEn   String
+  regions  Region[]
+  users    User[]
+}
+
+model Region {
+  id          String   @id
+  countryCode String
+  country     Country  @relation(fields: [countryCode], references: [code], onDelete: Cascade)
+  nameAr      String
+  nameFr      String
+  nameEn      String
+  users       User[]
+}
+
+model User {
+  id               String         @id @default(cuid())
+  fullName         String
+  email            String         @unique
+  passwordHash     String?
+  role             UserRole       @default(FARMER)
+  authProvider     AuthProvider   @default(LOCAL)
+  googleSub        String?        @unique
+  profileCompleted Boolean        @default(false)
+  countryCode      String?
+  country          Country?       @relation(fields: [countryCode], references: [code])
+  regionId         String?
+  region           Region?        @relation(fields: [regionId], references: [id])
+  phone            String?        @unique
+  phoneVerified    Boolean        @default(false)
+  birthDate        DateTime?
+  farmSpecialty    String?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  enrollments      Enrollment[]
+  fundingApps      FundingApp[]
+  notifications    Notification[]
+}
+
+model Course {
+  id             String       @id @default(cuid())
+  titleAr        String
+  titleFr        String
+  descriptionAr  String
+  descriptionFr  String
+  categoryAr     String
+  categoryFr     String
+  instructorName String
+  posterUrl      String
+  durationHours  Int
+  lessons        Lesson[]
+  enrollments    Enrollment[]
+  createdAt      DateTime     @default(now())
+}
+
+model Lesson {
+  id          String   @id @default(cuid())
+  courseId    String
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  orderIndex  Int
+  titleAr     String
+  titleFr     String
+  durationSec Int
+  hls360pUrl  String
+  hls720pUrl  String
+  posterUrl   String
+}
+
+model Enrollment {
+  id                 String    @id @default(cuid())
+  userId             String
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseId           String
+  course             Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  completedLessonIds String[]
+  progress           Int       @default(0)
+  certificateId      String?   @unique
+  completedAt        DateTime?
+  updatedAt          DateTime  @updatedAt
+
+  @@unique([userId, courseId])
+}
+
+model FundingApp {
+  id                  String        @id @default(cuid())
+  userId              String
+  user                User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  grantId             String
+  projectTitle        String
+  requestedAmountUsd  Int
+  countryCode         String
+  regionId            String
+  summary             String
+  businessPlanFileKey String
+  status              FundingStatus @default(DRAFT)
+  reviewerNotes       String?
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  titleAr   String
+  titleFr   String
+  bodyAr    String
+  bodyFr    String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}

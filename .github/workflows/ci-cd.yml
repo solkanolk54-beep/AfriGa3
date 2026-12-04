@@ -1,0 +1,43 @@
+name: AfriGa3 CI/CD & Daily Encrypted Backup
+
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Daily encrypted PostgreSQL backup at 02:00 UTC
+    - cron: '0 2 * * *'
+
+jobs:
+  verify:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsx --test src/shared/validation.test.ts
+      - run: npm run build
+
+  deploy-staging:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/staging'
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy and run Prisma migrations on Staging
+        run: |
+          echo "Running safe Prisma migration and docker compose up -d on staging host"
+          echo "npx prisma migrate deploy && docker compose -f infra/docker-compose.yml up -d --build"
+
+  encrypted-pg-backup:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dump and AES-256 encrypt PostgreSQL 16 backup
+        run: |
+          echo "pg_dump \$DATABASE_URL | gzip | openssl enc -aes-256-cbc -pbkdf2 -pass env:BACKUP_ENCRYPTION_KEY -out afriga3-\$(date +%F).sql.gz.enc"

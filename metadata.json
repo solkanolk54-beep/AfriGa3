@@ -1,0 +1,6 @@
+{
+  "name": "AfriGa3 — Pan-African Young Farmers Platform",
+  "description": "Mobile-first PWA empowering young African farmers through agricultural LMS training, grants & funding portal, and professional cooperative networks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,484 @@
+{
+  "users": [
+    {
+      "id": "usr-farmer-1",
+      "fullName": "ياسين بن عمار",
+      "email": "farmer@afriga3.org",
+      "passwordHash": "8790cd7c279fceeb1c3cd6c19343aa24:34a7850c6e144a7ec594509534d1689d807d41d11745a539604ece2152a9ea3ff2be683691a783a6ba22af4275552ac5bfca1476ecc03c990abcbf5b8b8df883",
+      "role": "FARMER",
+      "countryCode": "DZ",
+      "regionId": "dz-07",
+      "phone": "+213555482910",
+      "phoneVerified": true,
+      "birthDate": "1999-04-12",
+      "farmSpecialty": "الري الذكي وزراعة النخيل",
+      "authProvider": "LOCAL",
+      "profileCompleted": true,
+      "createdAt": "2026-12-03T22:03:05.307Z"
+    },
+    {
+      "id": "usr-trainer-1",
+      "fullName": "د. سلمى القاسمي",
+      "email": "trainer@afriga3.org",
+      "passwordHash": "8790cd7c279fceeb1c3cd6c19343aa24:34a7850c6e144a7ec594509534d1689d807d41d11745a539604ece2152a9ea3ff2be683691a783a6ba22af4275552ac5bfca1476ecc03c990abcbf5b8b8df883",
+      "role": "TRAINER",
+      "countryCode": "TN",
+      "regionId": "tn-11",
+      "phone": "+21622410890",
+      "phoneVerified": true,
+      "birthDate": "1988-09-20",
+      "farmSpecialty": "الهندسة الزراعية والبيولوجية",
+      "authProvider": "LOCAL",
+      "profileCompleted": true,
+      "createdAt": "2026-12-03T22:03:05.307Z"
+    },
+    {
+      "id": "usr-partner-1",
+      "fullName": "صندوق التمويل الأخضر المغاربي",
+      "email": "partner@afriga3.org",
+      "passwordHash": "8790cd7c279fceeb1c3cd6c19343aa24:34a7850c6e144a7ec594509534d1689d807d41d11745a539604ece2152a9ea3ff2be683691a783a6ba22af4275552ac5bfca1476ecc03c990abcbf5b8b8df883",
+      "role": "PARTNER",
+      "countryCode": "MA",
+      "regionId": "ma-04",
+      "phone": "+212661209340",
+      "phoneVerified": true,
+      "birthDate": "1985-03-11",
+      "farmSpecialty": "التمويل الفلاحي والمنح",
+      "authProvider": "LOCAL",
+      "profileCompleted": true,
+      "createdAt": "2026-12-03T22:03:05.307Z"
+    },
+    {
+      "id": "usr-admin-1",
+      "fullName": "نادية منصوري",
+      "email": "admin@afriga3.org",
+      "passwordHash": "8790cd7c279fceeb1c3cd6c19343aa24:34a7850c6e144a7ec594509534d1689d807d41d11745a539604ece2152a9ea3ff2be683691a783a6ba22af4275552ac5bfca1476ecc03c990abcbf5b8b8df883",
+      "role": "ADMIN",
+      "countryCode": "DZ",
+      "regionId": "dz-16",
+      "phone": "+213550112233",
+      "phoneVerified": true,
+      "birthDate": "1990-01-15",
+      "farmSpecialty": "إدارة المنصة والتنسيق الإقليمي",
+      "authProvider": "LOCAL",
+      "profileCompleted": true,
+      "createdAt": "2026-12-03T22:03:05.307Z"
+    },
+    {
+      "fullName": "كريم بوعلام",
+      "email": "karim.1796335436156@afriga3.org",
+      "passwordHash": "e58740fee470bae39eb019ee00d7b941:c62dcd133aaa7da707b3b8acd6e9bed16e747ce970ad4d3359d1092db8adeea00976c4db1f4146bf718d5b472a4aed4502366a375ca4e45d1e6b8995fae09f50",
+      "role": "FARMER",
+      "countryCode": "DZ",
+      "regionId": "dz-16",
+      "phone": "+213555987654",
+      "phoneVerified": false,
+      "birthDate": "2000-05-15",
+      "farmSpecialty": "الري الذكي",
+      "authProvider": "LOCAL",
+      "profileCompleted": true,
+      "id": "usr-7c1568c0",
+      "createdAt": "2026-12-03T22:03:56.331Z"
+    },
+    {
+      "fullName": "كريم بوعلام",
+      "email": "karim.1796335500285@afriga3.org",
+      "passwordHash": "50b8b2cd3e50f7d464ee05f01a54d510:7fa0f7564e74bffe371b02b414bcf26112ecee45535171c1116e8b832c8055340a5629f58f632c1caac2a558d46f34a42e47ffbf8b765a4a7546d7593183ffa6",
+      "role": "FARMER",
+      "countryCode": "DZ",
+      "regionId": "dz-16",
+      "phone": "+213555987654",
+      "phoneVerified": true,
+      "birthDate": "2001-05-15",
+      "farmSpecialty": "الري الذكي",
+      "authProvider": "LOCAL",
+      "profileCompleted": true,
+      "id": "usr-3d819d6c",
+      "createdAt": "2026-12-03T22:05:00.664Z"
+    }
+  ],
+  "courses": [
+    {
+      "id": "crs-irrigation",
+      "titleAr": "تصميم أنظمة الري بالتنقيط بالطاقة الشمسية",
+      "titleFr": "Conception des systèmes d’irrigation goutte-à-goutte solaire",
+      "descriptionAr": "دورة تطبيقية لتقليص استهلاك المياه بنسبة 45% في الواحات والمناطق شبه الجافة باستخدام الألواح الشمسية.",
+      "descriptionFr": "Formation pratique pour réduire la consommation d’eau de 45% dans les zones arides grâce au pompage solaire.",
+      "categoryAr": "الري الذكي",
+      "categoryFr": "Irrigation intelligente",
+      "instructorName": "م. كريم بوزيد",
+      "posterUrl": "/src/assets/images/course_smart_irrigation_1796335004978.jpg",
+      "durationHours": 4,
+      "createdAt": "2026-12-03T22:03:05.307Z",
+      "lessons": [
+        {
+          "id": "les-irr-1",
+          "titleAr": "حساب الاحتياجات المائية للمحاصيل الفصلية",
+          "titleFr": "Calcul des besoins hydriques des cultures",
+          "durationSec": 420,
+          "summaryAr": "منهجية قياس رطوبة التربة وتحديد ساعات السقي المثلى.",
+          "summaryFr": "Méthode de mesure d’humidité du sol et planification horaire.",
+          "hls360pLabel": "360p · 420 kbps",
+          "hls720pLabel": "720p · 1400 kbps"
+        },
+        {
+          "id": "les-irr-2",
+          "titleAr": "تحجيم مضخة الطاقة الشمسية والفلاتر",
+          "titleFr": "Dimensionnement de la pompe solaire et filtration",
+          "durationSec": 540,
+          "summaryAr": "اختيار المضخة المناسبة للضغط وتفادي انسداد المنقطات.",
+          "summaryFr": "Choix de la pompe selon le débit et prévention du colmatage.",
+          "hls360pLabel": "360p · 420 kbps",
+          "hls720pLabel": "720p · 1400 kbps"
+        },
+        {
+          "id": "les-irr-3",
+          "titleAr": "الصيانة الوقائية والتسميد عبر شبكة التنقيط",
+          "titleFr": "Maintenance préventive et fertigation",
+          "durationSec": 480,
+          "summaryAr": "دمج الأسمدة العضوية السائلة ومراقبة الضغط.",
+          "summaryFr": "Intégration des bio-fertilisants et suivi de pression.",
+          "hls360pLabel": "360p · 420 kbps",
+          "hls720pLabel": "720p · 1400 kbps"
+        }
+      ]
+    },
+    {
+      "id": "crs-beekeeping",
+      "titleAr": "تربية النحل الحديثة وإنتاج العسل الجبلي",
+      "titleFr": "Apiculture moderne et valorisation du miel de montagne",
+      "descriptionAr": "دليل شامل لإدارة المناحل الصديقة للمناخ وزيادة مردودية الخلية عبر التغذية الطبيعية والتتبع الصحي.",
+      "descriptionFr": "Guide complet de gestion des ruchers résilients au climat et contrôle sanitaire des colonies.",
+      "categoryAr": "تربية النحل",
+      "categoryFr": "Apiculture",
+      "instructorName": "أ. خديجة بن سالم",
+      "posterUrl": "/src/assets/images/course_beekeeping_1796335003119.jpg",
+      "durationHours": 3,
+      "createdAt": "2026-12-03T22:03:05.307Z",
+      "lessons": [
+        {
+          "id": "les-bee-1",
+          "titleAr": "اختيار موقع المنحل والنباتات الرحيقية",
+          "titleFr": "Choix de l’emplacement et flore mellifère",
+          "durationSec": 390,
+          "summaryAr": "تقييم التنوع النباتي وحماية الخلايا من الرياح الحارة.",
+          "summaryFr": "Évaluation botanique et protection contre les vents chauds.",
+          "hls360pLabel": "360p · 420 kbps",
+          "hls720pLabel": "720p · 1400 kbps"
+        },
+        {
+          "id": "les-bee-2",
+          "titleAr": "الوقاية البيولوجية من الفاروا وتقنيات الفرز",
+          "titleFr": "Prévention biologique contre le Varroa et extraction",
+          "durationSec": 510,
+          "summaryAr": "معالجة طبيعية للخلايا ومعايير تعبئة العسل للتصدير.",
+          "summaryFr": "Traitements naturels et normes de conditionnement export.",
+          "hls360pLabel": "360p · 420 kbps",
+          "hls720pLabel": "720p · 1400 kbps"
+        }
+      ]
+    },
+    {
+      "id": "crs-greenhouse",
+      "titleAr": "الزراعات المحمية وتكثيف الإنتاج في البيوت البلاستيكية",
+      "titleFr": "Cultures sous serre et intensification climatique",
+      "descriptionAr": "تقنيات التهوية الذكية، التسميد الموجه، ومكافحة الآفات المتكاملة لرفع إنتاج الطماطم والفلفل.",
+      "descriptionFr": "Ventilation raisonnée, fertigation et lutte intégrée pour maximiser les rendements maraîchers.",
+      "categoryAr": "الزراعات المحمية",
+      "categoryFr": "Serres & Maraîchage",
+      "instructorName": "د. سلمى القاسمي",
+      "posterUrl": "/src/assets/images/course_greenhouse_1796335002908.jpg",
+      "durationHours": 5,
+      "createdAt": "2026-12-03T22:03:05.307Z",
+      "lessons": [
+        {
+          "id": "les-grn-1",
+          "titleAr": "تهيئة التربة والتعقيم الشمسي للبيوت المحمية",
+          "titleFr": "Préparation du sol et solarisation sous serre",
+          "durationSec": 450,
+          "summaryAr": "تحضير المصاطب وتقليل الملوحة قبل الغرس.",
+          "summaryFr": "Préparation des planches et gestion de la salinité.",
+          "hls360pLabel": "360p · 420 kbps",
+          "hls720pLabel": "720p · 1400 kbps"
+        },
+        {
+          "id": "les-grn-2",
+          "titleAr": "المراقبة المناخية ومكافحة الذبابة البيضاء",
+          "titleFr": "Contrôle climatique et lutte contre l’aleurode",
+          "durationSec": 460,
+          "summaryAr": "ضبط الرطوبة النسبية واستعمال المصائد اللونية.",
+          "summaryFr": "Régulation hygrométrique et piégeage chromatique.",
+          "hls360pLabel": "360p · 420 kbps",
+          "hls720pLabel": "720p · 1400 kbps"
+        }
+      ]
+    },
+    {
+      "id": "crs-finance",
+      "titleAr": "إعداد خطة العمل الفلاحية ودراسة الجدوى للتمويل",
+      "titleFr": "Élaboration du business plan agricole et bancabilité",
+      "descriptionAr": "كيف تكتب خطة عمل مقنعة للمانحين والبنوك الفلاحية مع حساب التكاليف والتدفقات النقدية الموسمية.",
+      "descriptionFr": "Rédiger un plan d’affaires convaincant avec prévisions de trésorerie saisonnière pour obtenir une subvention.",
+      "categoryAr": "التمويل والتعاونيات",
+      "categoryFr": "Finance & Coopératives",
+      "instructorName": "أ. طارق التهامي",
+      "posterUrl": "/src/assets/images/course_agri_finance_1796335004300.jpg",
+      "durationHours": 3,
+      "createdAt": "2026-12-03T22:03:05.307Z",
+      "lessons": [
+        {
+          "id": "les-fin-1",
+          "titleAr": "هيكلة التكاليف التشغيلية والموسمية",
+          "titleFr": "Structuration des coûts saisonniers et CAPEX",
+          "durationSec": 410,
+          "summaryAr": "فصل الاستثمار الأولي عن مصاريف البذور والري.",
+          "summaryFr": "Distinction entre investissement initial et charges de campagne.",
+          "hls360pLabel": "360p · 420 kbps",
+          "hls720pLabel": "720p · 1400 kbps"
+        },
+        {
+          "id": "les-fin-2",
+          "titleAr": "صياغة ملف التمويل وتقديمه بصيغة PDF احترافية",
+          "titleFr": "Finalisation du dossier PDF pour les bailleurs",
+          "durationSec": 430,
+          "summaryAr": "إبراز مؤشرات الأثر البيئي وفرص التشغيل الشبابي.",
+          "summaryFr": "Mise en avant de l’impact écologique et de l’emploi rural.",
+          "hls360pLabel": "360p · 420 kbps",
+          "hls720pLabel": "720p · 1400 kbps"
+        }
+      ]
+    }
+  ],
+  "enrollments": [
+    {
+      "userId": "usr-farmer-1",
+      "courseId": "crs-irrigation",
+      "completedLessonIds": [
+        "les-irr-1",
+        "les-irr-2"
+      ],
+      "progress": 67,
+      "certificateId": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-03T22:03:05.307Z"
+    },
+    {
+      "userId": "usr-3d819d6c",
+      "courseId": "crs-irrigation",
+      "completedLessonIds": [
+        "les-irr-1",
+        "les-irr-2",
+        "les-irr-3"
+      ],
+      "progress": 100,
+      "certificateId": "CERT-CRS-IRRIGATION-F8D76B",
+      "completedAt": "2026-12-03T22:05:05.668Z",
+      "updatedAt": "2026-12-03T22:05:05.668Z"
+    }
+  ],
+  "grants": [
+    {
+      "id": "grn-youth-solar",
+      "titleAr": "صندوق AfriGa3 لتمويل مشاريع الري الشمسي للشباب",
+      "titleFr": "Fonds AfriGa3 Jeunes — Irrigation Solaire",
+      "providerAr": "تحالف التنمية الفلاحية الأفريقية",
+      "providerFr": "Alliance Africaine pour le Développement Agricole",
+      "maxAmountUsd": 15000,
+      "deadline": "2027-03-31",
+      "eligibilityAr": "الشباب الفلاحون (18-35 سنة) في شمال أفريقيا الحاصلون على تكوين تقني.",
+      "eligibilityFr": "Jeunes agriculteurs (18-35 ans) d’Afrique du Nord ayant suivi une formation technique."
+    },
+    {
+      "id": "grn-women-coop",
+      "titleAr": "منحة التعاونيات النسوية للصناعات الغذائية الريفية",
+      "titleFr": "Subvention Coopératives Féminines Agroalimentaires",
+      "providerAr": "برنامج التمكين الريفي المتوسطي",
+      "providerFr": "Programme d’Autonomisation Rurale Méditerranéenne",
+      "maxAmountUsd": 25000,
+      "deadline": "2027-05-15",
+      "eligibilityAr": "التعاونيات التي تقودها شابات في تربية النحل، عصر الزيوت، أو تجفيف التمور.",
+      "eligibilityFr": "Coopératives dirigées par de jeunes femmes en apiculture, oléiculture ou transformation."
+    },
+    {
+      "id": "grn-climate-seed",
+      "titleAr": "دعم البذور المقاومة للجفاف والزراعات المحمية",
+      "titleFr": "Appui aux Semences Résilientes & Serres",
+      "providerAr": "الشراكة الإقليمية للأمن الغذائي",
+      "providerFr": "Partenariat Régional pour la Sécurité Alimentaire",
+      "maxAmountUsd": 10000,
+      "deadline": "2027-02-28",
+      "eligibilityAr": "المستثمرات الصغيرة أقل من 10 هكتارات في المناطق شبه الجافة.",
+      "eligibilityFr": "Petites exploitations de moins de 10 hectares en zones semi-arides."
+    }
+  ],
+  "fundingApps": [
+    {
+      "userId": "usr-3d819d6c",
+      "applicantName": "كريم بوعلام",
+      "grantId": "grn-youth-solar",
+      "projectTitle": "مشروع سقي واحة بسكرة بالطاقة الشمسية",
+      "requestedAmountUsd": 12000,
+      "countryCode": "DZ",
+      "regionId": "dz-16",
+      "summary": "مشروع متكامل لترشيد مياه السقي الفلاحي بالطاقة الشمسية لفائدة 12 شاباً.",
+      "businessPlanFileName": "sample-agri-business-plan.pdf",
+      "businessPlanUrl": "/api/funding/sample-plan.pdf",
+      "status": "APPROVED",
+      "id": "app-8d025009",
+      "reviewerNotes": "",
+      "createdAt": "2026-12-03T22:05:06.050Z",
+      "updatedAt": "2026-12-03T22:05:06.337Z"
+    },
+    {
+      "id": "app-seed-1",
+      "userId": "usr-farmer-1",
+      "applicantName": "ياسين بن عمار",
+      "grantId": "grn-youth-solar",
+      "projectTitle": "تحديث شبكة سقي 4 هكتارات نخيل بالطاقة الشمسية في بسكرة",
+      "requestedAmountUsd": 11500,
+      "countryCode": "DZ",
+      "regionId": "dz-07",
+      "summary": "تحويل نظام السقي التقليدي بالغمر إلى التنقيط الموضعي باستخدام مضخة شمسية بقدرة 5.5 كيلوواط لخفض هدر المياه الجوفية.",
+      "businessPlanFileName": "biskra-solar-irrigation-plan.pdf",
+      "businessPlanUrl": "/api/funding/sample-plan.pdf",
+      "status": "UNDER_REVIEW",
+      "reviewerNotes": "الملف التقني مكتمل، في انتظار التحقق النهائي من دراسة الجدوى المائية.",
+      "createdAt": "2026-12-03T22:03:05.307Z",
+      "updatedAt": "2026-12-03T22:03:05.307Z"
+    }
+  ],
+  "networkMembers": [
+    {
+      "id": "net-1",
+      "fullName": "ياسين بن عمار",
+      "roleTitleAr": "فلاح ومبتكر في الري الشمسي",
+      "roleTitleFr": "Agriculteur & innovateur irrigation solaire",
+      "organizationAr": "مزرعة واحة الزيبان النموذجية",
+      "organizationFr": "Ferme Modèle Oasis des Ziban",
+      "countryCode": "DZ",
+      "regionId": "dz-07",
+      "specialtyAr": "الري الذكي وزراعة النخيل",
+      "specialtyFr": "Irrigation solaire & phœniciculture",
+      "connectedByUserIds": []
+    },
+    {
+      "id": "net-2",
+      "fullName": "أمينة الحاجي",
+      "roleTitleAr": "رئيسة تعاونية تربية النحل",
+      "roleTitleFr": "Présidente de coopérative apicole",
+      "organizationAr": "تعاونية رحيق جندوبة",
+      "organizationFr": "Coopérative Nectar de Jendouba",
+      "countryCode": "TN",
+      "regionId": "tn-21",
+      "specialtyAr": "إنتاج العسل الجبلي والتصدير",
+      "specialtyFr": "Miel de montagne & export",
+      "connectedByUserIds": [
+        "usr-farmer-1"
+      ]
+    },
+    {
+      "id": "net-3",
+      "fullName": "يوسف المرابط",
+      "roleTitleAr": "مهندس زراعي ومستشار تمويل",
+      "roleTitleFr": "Ingénieur agronome & conseiller financement",
+      "organizationAr": "تعاونية سوس الخضراء",
+      "organizationFr": "Coopérative Souss Verte",
+      "countryCode": "MA",
+      "regionId": "ma-09",
+      "specialtyAr": "الزراعات المحمية والتسميد الحيوي",
+      "specialtyFr": "Serres maraîchères & bio-fertilisation",
+      "connectedByUserIds": []
+    },
+    {
+      "id": "net-4",
+      "fullName": "مريم منت المختار",
+      "roleTitleAr": "منتجة خضروات بيولوجية",
+      "roleTitleFr": "Productrice maraîchère biologique",
+      "organizationAr": "تجمع واحات روصو النسوي",
+      "organizationFr": "Groupement Féminin des Oasis de Rosso",
+      "countryCode": "MR",
+      "regionId": "mr-ros",
+      "specialtyAr": "الزراعة الأسرية المقاومة للجفاف",
+      "specialtyFr": "Maraîchage résilient à la sécheresse",
+      "connectedByUserIds": []
+    },
+    {
+      "id": "net-5",
+      "fullName": "طارق الفيتوري",
+      "roleTitleAr": "متخصص في بساتين الزيتون",
+      "roleTitleFr": "Spécialiste oléiculture durable",
+      "organizationAr": "تعاونية الجبل الأخضر",
+      "organizationFr": "Coopérative Al Jabal Al Akhdar",
+      "countryCode": "LY",
+      "regionId": "ly-akh",
+      "specialtyAr": "عصر الزيتون البكر الممتاز",
+      "specialtyFr": "Huile d’olive vierge extra",
+      "connectedByUserIds": []
+    },
+    {
+      "id": "net-6",
+      "fullName": "سارة عبد الرحمن",
+      "roleTitleAr": "باحثة في البذور المحسنة",
+      "roleTitleFr": "Chercheuse en semences adaptées",
+      "organizationAr": "شبكة شباب الدلتا الزراعية",
+      "organizationFr": "Réseau Jeunes Agri du Delta",
+      "countryCode": "EG",
+      "regionId": "eg-dkh",
+      "specialtyAr": "استنباط البذور وتحسين التربة",
+      "specialtyFr": "Semences résilientes & sols",
+      "connectedByUserIds": []
+    }
+  ],
+  "notifications": [
+    {
+      "userId": "usr-3d819d6c",
+      "titleAr": "تحديث حالة التمويل: تمت الموافقة",
+      "titleFr": "Statut financement : APPROVED",
+      "bodyAr": "تم تحديث طلب \"مشروع سقي واحة بسكرة بالطاقة الشمسية\" إلى تمت الموافقة.",
+      "bodyFr": "Votre demande « مشروع سقي واحة بسكرة بالطاقة الشمسية » est passée au statut APPROVED.",
+      "id": "ntf-c135af66",
+      "read": false,
+      "createdAt": "2026-12-03T22:05:06.337Z"
+    },
+    {
+      "userId": "usr-3d819d6c",
+      "titleAr": "تم استلام ملف التمويل",
+      "titleFr": "Dossier de financement enregistré",
+      "bodyAr": "تم تسجيل طلبك \"مشروع سقي واحة بسكرة بالطاقة الشمسية\" بحالة تم التقديم.",
+      "bodyFr": "Votre dossier « مشروع سقي واحة بسكرة بالطاقة الشمسية » a été enregistré (SUBMITTED).",
+      "id": "ntf-c57b4601",
+      "read": false,
+      "createdAt": "2026-12-03T22:05:06.050Z"
+    },
+    {
+      "userId": "usr-3d819d6c",
+      "titleAr": "شهادة إتمام الدورة جاهزة",
+      "titleFr": "Certificat de réussite disponible",
+      "bodyAr": "أتممت دورة \"تصميم أنظمة الري بالتنقيط بالطاقة الشمسية\" بنسبة 100%. يمكنك تحميل شهادتك بصيغة PDF الآن.",
+      "bodyFr": "Vous avez terminé « Conception des systèmes d’irrigation goutte-à-goutte solaire » à 100%. Votre certificat PDF est prêt.",
+      "id": "ntf-ee04fc27",
+      "read": false,
+      "createdAt": "2026-12-03T22:05:05.668Z"
+    },
+    {
+      "userId": "usr-3d819d6c",
+      "titleAr": "تم توثيق رقم هاتفك",
+      "titleFr": "Numéro de téléphone vérifié",
+      "bodyAr": "تم التحقق بنجاح من الرقم +213555987654 عبر رسالة SMS.",
+      "bodyFr": "Votre numéro +213555987654 a été vérifié avec succès par SMS.",
+      "id": "ntf-0c443204",
+      "read": false,
+      "createdAt": "2026-12-03T22:05:00.911Z"
+    },
+    {
+      "id": "ntf-1",
+      "userId": "usr-farmer-1",
+      "titleAr": "تم تحديث حالة طلب التمويل",
+      "titleFr": "Mise à jour de votre dossier de financement",
+      "bodyAr": "ملفك \"تحديث شبكة سقي 4 هكتارات نخيل\" انتقل إلى مرحلة قيد المراجعة.",
+      "bodyFr": "Votre dossier d’irrigation solaire est passé au statut En cours d’examen.",
+      "read": false,
+      "createdAt": "2026-12-03T22:03:05.307Z"
+    }
+  ]
+}
