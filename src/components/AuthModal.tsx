@@ -38,7 +38,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   onAuthenticated,
 }) => {
   const t = getTranslations(lang);
-  const [mode, setMode] = useState<'register' | 'login' | 'otp' | 'complete-profile'>(initialMode);
+  const [mode, setMode] = useState<'register' | 'login' | 'otp' | 'complete-profile' | 'google-signin'>(initialMode);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -55,6 +55,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   // Login state
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
+
+  // Google Sign-In state
+  const [googleEmail, setGoogleEmail] = useState('');
+  const [googleName, setGoogleName] = useState('');
+  const googleBtnRef = useRef<HTMLDivElement | null>(null);
+  const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined;
 
   // OTP state
   const [otpPhone, setOtpPhone] = useState('');
@@ -86,6 +92,58 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       }
     }
   }, [open, initialMode, currentUser]);
+
+  useEffect(() => {
+    if (!open || mode !== 'google-signin' || !googleClientId || !googleBtnRef.current) return;
+    const renderGoogleButton = () => {
+      const gsi = (window as unknown as {
+        google?: {
+          accounts?: {
+            id?: {
+              initialize: (opts: { client_id: string; callback: (resp: { credential: string }) => void }) => void;
+              renderButton: (el: HTMLElement, opts: Record<string, string>) => void;
+            };
+          };
+        };
+      }).google?.accounts?.id;
+      if (!gsi || !googleBtnRef.current) return;
+      gsi.initialize({
+        client_id: googleClientId,
+        callback: async (resp: { credential: string }) => {
+          setErrorMsg(null);
+          setLoading(true);
+          try {
+            const res = await api.googleSignIn({ credential: resp.credential });
+            setMemoryToken(res.token);
+            onAuthenticated(res.user);
+            if (!res.user.profileCompleted) {
+              setFullName(res.user.fullName);
+              setMode('complete-profile');
+            } else {
+              onClose();
+            }
+          } catch (err) {
+            setErrorMsg((err as Error).message);
+          } finally {
+            setLoading(false);
+          }
+        },
+      });
+      googleBtnRef.current.innerHTML = '';
+      gsi.renderButton(googleBtnRef.current, { theme: 'outline', size: 'large', width: '320' });
+    };
+
+    if ((window as unknown as { google?: unknown }).google) {
+      renderGoogleButton();
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = 'https://accounts.google.com/gsi/client';
+    script.async = true;
+    script.defer = true;
+    script.onload = renderGoogleButton;
+    document.head.appendChild(script);
+  }, [open, mode, googleClientId, onAuthenticated, onClose]);
 
   if (!open) return null;
 
@@ -165,13 +223,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
   };
 
-  const handleGoogleSignIn = async () => {
+  const handleOpenGoogleFlow = () => {
+    setErrorMsg(null);
+    setMode('google-signin');
+  };
+
+  const handleGoogleFallbackSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
     setErrorMsg(null);
     setLoading(true);
     try {
       const res = await api.googleSignIn({
-        email: 'amina.google@afriga3.org',
-        fullName: lang === 'ar' ? 'أمينة منصوري' : 'Amina Mansouri',
+        email: googleEmail.trim(),
+        fullName: googleName.trim() || undefined,
       });
       setMemoryToken(res.token);
       onAuthenticated(res.user);
@@ -182,7 +246,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         onClose();
       }
     } catch (err) {
-      setErrorMsg((err as Error).message);
+      setErrorMsg(translateError((err as Error).message));
     } finally {
       setLoading(false);
     }
@@ -509,7 +573,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
             <button
               type="button"
-              onClick={handleGoogleSignIn}
+              onClick={handleOpenGoogleFlow}
               disabled={loading}
               className="w-full rounded-lg border border-slate-300 bg-white py-2.5 px-4 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors min-h-[44px]"
             >
@@ -562,7 +626,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
             <button
               type="button"
-              onClick={handleGoogleSignIn}
+              onClick={handleOpenGoogleFlow}
               disabled={loading}
               className="w-full rounded-lg border border-slate-300 bg-white py-2.5 px-4 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors min-h-[44px]"
             >
@@ -591,6 +655,71 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 ))}
               </div>
             </div>
+          </div>
+        )}
+
+        {mode === 'google-signin' && (
+          <div className="mt-4 space-y-4">
+            {googleClientId ? (
+              <div className="space-y-3">
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {lang === 'ar'
+                    ? 'اختر حساب Google الخاص بك للمتابعة وإكمال ملفك الفلاحي.'
+                    : 'Choisissez votre compte Google pour continuer.'}
+                </p>
+                <div ref={googleBtnRef} className="flex justify-center py-2" />
+              </div>
+            ) : (
+              <form onSubmit={handleGoogleFallbackSubmit} className="space-y-3.5">
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {lang === 'ar'
+                    ? 'أدخل بريدك الإلكتروني على Google واسمك للمتابعة (أو أضف VITE_GOOGLE_CLIENT_ID في إعدادات Vercel لتفعيل نافذة Google الرسمية).'
+                    : 'Saisissez votre adresse Google et votre nom pour continuer (ou configurez VITE_GOOGLE_CLIENT_ID sur Vercel pour Google OAuth officiel).'}
+                </p>
+                <div className="min-w-0">
+                  <label htmlFor="google-email" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    {t.email}
+                  </label>
+                  <input
+                    id="google-email"
+                    type="email"
+                    dir="ltr"
+                    required
+                    placeholder="name@gmail.com"
+                    value={googleEmail}
+                    onChange={(e) => setGoogleEmail(e.target.value)}
+                    className="w-full max-w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#14532D] focus:outline-none"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <label htmlFor="google-name" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    {t.fullName}
+                  </label>
+                  <input
+                    id="google-name"
+                    type="text"
+                    required
+                    value={googleName}
+                    onChange={(e) => setGoogleName(e.target.value)}
+                    className="w-full max-w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#14532D] focus:outline-none"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full rounded-lg bg-[#14532D] py-3 px-4 text-sm font-semibold text-white hover:bg-[#166534] transition-colors disabled:opacity-60 min-h-[44px]"
+                >
+                  {t.authGoogleBtn}
+                </button>
+              </form>
+            )}
+            <button
+              type="button"
+              onClick={() => setMode('register')}
+              className="w-full rounded-lg border border-slate-300 bg-white py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 min-h-[40px]"
+            >
+              {lang === 'ar' ? 'العودة إلى التسجيل' : 'Retour à l’inscription'}
+            </button>
           </div>
         )}
 

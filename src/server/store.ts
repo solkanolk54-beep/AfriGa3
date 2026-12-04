@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import type { CountryCode, FundingStatus, UserRole } from '../shared/validation';
 import { calculateCourseProgress, canTransitionFundingStatus, isCertificateEligible } from '../shared/validation';
@@ -145,7 +146,21 @@ interface DatabaseState {
   notifications: NotificationRecord[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+function resolveDataDir(): string {
+  if (process.env.VERCEL || process.env.VERCEL_ENV) {
+    return path.join(os.tmpdir(), 'afriga3-data');
+  }
+  const localDir = path.resolve(process.cwd(), 'data');
+  try {
+    fs.mkdirSync(localDir, { recursive: true });
+    fs.accessSync(localDir, fs.constants.W_OK);
+    return localDir;
+  } catch {
+    return path.join(os.tmpdir(), 'afriga3-data');
+  }
+}
+
+const DATA_DIR = resolveDataDir();
 const DB_FILE = path.join(DATA_DIR, 'afriga3-db.json');
 export const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
 
@@ -635,7 +650,12 @@ class Store {
   }
 
   private save() {
-    fs.writeFileSync(DB_FILE, JSON.stringify(this.state, null, 2), 'utf8');
+    try {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+      fs.writeFileSync(DB_FILE, JSON.stringify(this.state, null, 2), 'utf8');
+    } catch {
+      // Keep in-memory state if disk write is unavailable
+    }
   }
 
   findUserByEmail(email: string): UserRecord | undefined {

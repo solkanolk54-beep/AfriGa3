@@ -159,7 +159,7 @@ export const api = {
   }) => apiFetch<{ user: ClientUser; token: string }>('/api/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
   login: (payload: { email: string; password: string }) =>
     apiFetch<{ user: ClientUser; token: string }>('/api/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
-  googleSignIn: (payload: { email?: string; fullName?: string }) =>
+  googleSignIn: (payload: { email?: string; fullName?: string; credential?: string }) =>
     apiFetch<{ user: ClientUser; token: string }>('/api/auth/google', { method: 'POST', body: JSON.stringify(payload) }),
   completeProfile: (payload: {
     fullName: string;
