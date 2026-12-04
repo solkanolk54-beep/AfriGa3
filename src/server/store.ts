@@ -191,7 +191,14 @@ export function verifyPassword(password: string, stored: string): boolean {
   return crypto.timingSafeEqual(keyBuffer, derived);
 }
 
-export function signToken(payload: { userId: string; role: UserRole }, expiresInSec = 7 * 24 * 3600): string {
+export interface AuthTokenPayload {
+  userId: string;
+  role: UserRole;
+  email?: string;
+  fullName?: string;
+}
+
+export function signToken(payload: AuthTokenPayload, expiresInSec = 7 * 24 * 3600): string {
   const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
   const body = Buffer.from(
     JSON.stringify({
@@ -204,7 +211,7 @@ export function signToken(payload: { userId: string; role: UserRole }, expiresIn
   return `${header}.${body}.${sig}`;
 }
 
-export function verifyToken(token: string): { userId: string; role: UserRole } | null {
+export function verifyToken(token: string): AuthTokenPayload | null {
   const parts = token.split('.');
   if (parts.length !== 3) return null;
   const [header, body, sig] = parts;
@@ -218,10 +225,17 @@ export function verifyToken(token: string): { userId: string; role: UserRole } |
     const parsed = JSON.parse(Buffer.from(body, 'base64url').toString('utf8')) as {
       userId: string;
       role: UserRole;
+      email?: string;
+      fullName?: string;
       exp: number;
     };
     if (parsed.exp * 1000 < Date.now()) return null;
-    return { userId: parsed.userId, role: parsed.role };
+    return {
+      userId: parsed.userId,
+      role: parsed.role,
+      email: parsed.email,
+      fullName: parsed.fullName,
+    };
   } catch {
     return null;
   }
@@ -684,6 +698,33 @@ class Store {
     this.state.users[idx] = { ...this.state.users[idx], ...patch };
     this.save();
     return this.state.users[idx];
+  }
+
+  ensureUserFromAuth(auth: AuthTokenPayload): UserRecord | undefined {
+    const existing = this.findUserById(auth.userId);
+    if (existing) return existing;
+    if (!auth.email) return undefined;
+    const byEmail = this.findUserByEmail(auth.email);
+    if (byEmail) return byEmail;
+    const hydrated: UserRecord = {
+      id: auth.userId,
+      fullName: auth.fullName || auth.email.split('@')[0],
+      email: auth.email.toLowerCase(),
+      passwordHash: hashPassword(crypto.randomBytes(16).toString('hex')),
+      role: auth.role,
+      countryCode: null,
+      regionId: null,
+      phone: null,
+      phoneVerified: false,
+      birthDate: null,
+      farmSpecialty: null,
+      authProvider: 'GOOGLE',
+      profileCompleted: false,
+      createdAt: new Date().toISOString(),
+    };
+    this.state.users.push(hydrated);
+    this.save();
+    return hydrated;
   }
 
   issueOtp(userId: string, phone: string, ip: string): { ok: true; code: string; remainingAttempts: number } | { ok: false; retryAfterSec: number } {

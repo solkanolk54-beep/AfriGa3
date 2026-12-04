@@ -4,6 +4,14 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/api/(.*)",
+      "destination": "/api/index?__path=$1"
+    },
+    {
+      "source": "/api",
+      "destination": "/api/index?__path=health"
+    },
+    {
       "source": "/((?!api/|assets/|src/|sw\\.js|workbox-.*|manifest\\.webmanifest|icon\\.svg|.*\\.png$).*)",
       "destination": "/index.html"
     }

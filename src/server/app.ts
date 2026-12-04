@@ -25,16 +25,14 @@ import {
   UPLOADS_DIR,
   verifyPassword,
   verifyToken,
+  type AuthTokenPayload,
 } from './store';
 import { OPENAPI_SPEC, renderSwaggerHtml } from './openapi';
 
 const COOKIE_NAME = 'afriga3_session';
 
 interface AuthenticatedRequest extends Request {
-  auth?: {
-    userId: string;
-    role: UserRole;
-  };
+  auth?: AuthTokenPayload;
 }
 
 function extractToken(req: Request): string | null {
@@ -215,7 +213,12 @@ export function createApiApp() {
       profileCompleted: true,
     });
 
-    const token = signToken({ userId: user.id, role: user.role });
+    const token = signToken({
+      userId: user.id,
+      role: user.role,
+      email: user.email,
+      fullName: user.fullName,
+    });
     setSessionCookie(res, token);
     res.status(201).json({ user: toSafeUser(user), token });
   });
@@ -232,7 +235,12 @@ export function createApiApp() {
       res.status(401).json({ error: 'invalid_credentials' });
       return;
     }
-    const token = signToken({ userId: user.id, role: user.role });
+    const token = signToken({
+      userId: user.id,
+      role: user.role,
+      email: user.email,
+      fullName: user.fullName,
+    });
     setSessionCookie(res, token);
     res.json({ user: toSafeUser(user), token });
   });
@@ -280,7 +288,12 @@ export function createApiApp() {
         profileCompleted: false,
       });
     }
-    const token = signToken({ userId: user.id, role: user.role });
+    const token = signToken({
+      userId: user.id,
+      role: user.role,
+      email: user.email,
+      fullName: user.fullName,
+    });
     setSessionCookie(res, token);
     res.json({ user: toSafeUser(user), token });
   });
@@ -295,7 +308,12 @@ export function createApiApp() {
       });
       return;
     }
-    const updated = db.updateUser(req.auth!.userId, {
+    const ensured = db.ensureUserFromAuth(req.auth!);
+    if (!ensured) {
+      res.status(404).json({ error: 'user_not_found' });
+      return;
+    }
+    const updated = db.updateUser(ensured.id, {
       fullName: parsed.data.fullName,
       countryCode: parsed.data.countryCode,
       regionId: parsed.data.regionId,
@@ -326,7 +344,12 @@ export function createApiApp() {
       res.status(404).json({ error: 'demo_user_not_found' });
       return;
     }
-    const token = signToken({ userId: user.id, role: user.role });
+    const token = signToken({
+      userId: user.id,
+      role: user.role,
+      email: user.email,
+      fullName: user.fullName,
+    });
     setSessionCookie(res, token);
     res.json({ user: toSafeUser(user), token });
   });
@@ -347,7 +370,7 @@ export function createApiApp() {
       res.json({ user: null });
       return;
     }
-    const user = db.findUserById(payload.userId);
+    const user = db.ensureUserFromAuth(payload);
     res.json({ user: user ? toSafeUser(user) : null });
   });
 
@@ -529,7 +552,7 @@ startxref
       });
       return;
     }
-    const user = db.findUserById(req.auth!.userId);
+    const user = db.ensureUserFromAuth(req.auth!);
     if (!user) {
       res.status(404).json({ error: 'user_not_found' });
       return;

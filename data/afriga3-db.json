@@ -143,6 +143,54 @@
       "profileCompleted": false,
       "id": "usr-b64da353",
       "createdAt": "2026-12-04T12:28:48.511Z"
+    },
+    {
+      "fullName": "Lakehal salah eddine",
+      "email": "solkanolk54@gmail.com",
+      "passwordHash": "0a3416d2911c907b9c8079fcdfe433eb:c6b06bc75fc8136a99553bac84654a14dc7c61c13a99bc4605a35af6ef217c6dd627e49b5403d188e41282457be48903e96b30c01ee34a12ce02a95b2f4805c0",
+      "role": "FARMER",
+      "countryCode": "DZ",
+      "regionId": "dz-16",
+      "phone": "+213555123456",
+      "phoneVerified": true,
+      "birthDate": "2000-05-15",
+      "farmSpecialty": "الري الذكي",
+      "authProvider": "GOOGLE",
+      "profileCompleted": true,
+      "id": "usr-a978d911",
+      "createdAt": "2026-12-04T12:42:10.500Z"
+    },
+    {
+      "fullName": "Test Farmer",
+      "email": "vercel-test-1796388130504@afriga3.org",
+      "passwordHash": "f44ca40d9a11687132ae50836b956ef1:3e8f912dd11a64856d8a44f985e0247b03e6b757f02ed56f53f277b140be6698084b813129e1e4ad1d06cb216bec7f3016d7f0eba9834ede3ca006ef85d3379f",
+      "role": "FARMER",
+      "countryCode": "DZ",
+      "regionId": "dz-16",
+      "phone": "+213551234567",
+      "phoneVerified": false,
+      "birthDate": "2000-01-01",
+      "farmSpecialty": "Irrigation",
+      "authProvider": "LOCAL",
+      "profileCompleted": true,
+      "id": "usr-4c0e549d",
+      "createdAt": "2026-12-04T12:42:10.572Z"
+    },
+    {
+      "fullName": "Lakehal Salah",
+      "email": "vercel-flow-1796388173946@gmail.com",
+      "passwordHash": "c8c3784882a7869d6f5fa828c6d728a8:caf29c40304cbc7c841ec170089e41681c775d8cbb6d8b17bb7f3c38ad7ef05952fad74e08ccdd5d80b8accfec52aee9fef09349a44c75d733738fea0aeaf56d",
+      "role": "FARMER",
+      "countryCode": "DZ",
+      "regionId": "dz-16",
+      "phone": "+213551234567",
+      "phoneVerified": true,
+      "birthDate": "1999-05-15",
+      "farmSpecialty": "الري الذكي",
+      "authProvider": "GOOGLE",
+      "profileCompleted": true,
+      "id": "usr-82fc835d",
+      "createdAt": "2026-12-04T12:42:54.119Z"
     }
   ],
   "courses": [
@@ -478,6 +526,26 @@
     }
   ],
   "notifications": [
+    {
+      "userId": "usr-a978d911",
+      "titleAr": "تم توثيق رقم هاتفك",
+      "titleFr": "Numéro de téléphone vérifié",
+      "bodyAr": "تم التحقق بنجاح من الرقم +213555123456 عبر رسالة SMS.",
+      "bodyFr": "Votre numéro +213555123456 a été vérifié avec succès par SMS.",
+      "id": "ntf-82bec448",
+      "read": false,
+      "createdAt": "2026-12-04T12:44:28.663Z"
+    },
+    {
+      "userId": "usr-82fc835d",
+      "titleAr": "تم توثيق رقم هاتفك",
+      "titleFr": "Numéro de téléphone vérifié",
+      "bodyAr": "تم التحقق بنجاح من الرقم +213551234567 عبر رسالة SMS.",
+      "bodyFr": "Votre numéro +213551234567 a été vérifié avec succès par SMS.",
+      "id": "ntf-650a460d",
+      "read": false,
+      "createdAt": "2026-12-04T12:42:54.148Z"
+    },
     {
       "userId": "usr-3d819d6c",
       "titleAr": "تحديث حالة التمويل: تمت الموافقة",
