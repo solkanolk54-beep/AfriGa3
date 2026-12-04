@@ -611,5 +611,12 @@ startxref
     res.json({ notifications: db.markNotificationsRead(req.auth!.userId) });
   });
 
+  app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+    const message = err instanceof Error ? err.message : 'internal_server_error';
+    if (!res.headersSent) {
+      res.status(500).json({ error: message });
+    }
+  });
+
   return app;
 }

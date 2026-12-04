@@ -647,8 +647,12 @@ class Store {
   private state: DatabaseState;
 
   constructor() {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-    fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+    try {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+      fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+    } catch {
+      // Fallback to in-memory store if filesystem is read-only
+    }
     if (fs.existsSync(DB_FILE)) {
       try {
         const raw = fs.readFileSync(DB_FILE, 'utf8');

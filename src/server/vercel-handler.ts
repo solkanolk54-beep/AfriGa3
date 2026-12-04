@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { createApiApp } from '../src/server/app';
+import { createApiApp } from './app';
 
 const app = createApiApp();
 
@@ -40,10 +40,37 @@ function normalizeVercelApiUrl(req: IncomingMessage): string {
   }
 }
 
-export default function handler(req: IncomingMessage, res: ServerResponse) {
-  req.url = normalizeVercelApiUrl(req);
-  if (req.readableEnded && Object.prototype.hasOwnProperty.call(req, 'body')) {
-    (req as IncomingMessage & { _body?: boolean })._body = true;
-  }
-  return app(req as Parameters<typeof app>[0], res as Parameters<typeof app>[1]);
+export default function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  return new Promise((resolve) => {
+    let settled = false;
+    const done = () => {
+      if (!settled) {
+        settled = true;
+        resolve();
+      }
+    };
+
+    res.once('finish', done);
+    res.once('close', done);
+
+    try {
+      req.url = normalizeVercelApiUrl(req);
+      if (req.readableEnded && Object.prototype.hasOwnProperty.call(req, 'body')) {
+        (req as IncomingMessage & { _body?: boolean })._body = true;
+      }
+      app(req as Parameters<typeof app>[0], res as Parameters<typeof app>[1]);
+    } catch (err) {
+      if (!res.headersSent) {
+        res.statusCode = 500;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(
+          JSON.stringify({
+            error: 'server_error',
+            message: err instanceof Error ? err.message : 'Unexpected server error',
+          }),
+        );
+      }
+      done();
+    }
+  });
 }
